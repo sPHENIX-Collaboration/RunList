@@ -1,27 +1,30 @@
-
 # Active Good Run Lists
 
-All active GRLs can be found in the `grls/` directory. Each GRL is named according to the pattern:
+All active GRLs are in the [`grls/current/`](grls/current/) directory. Each GRL is named according to the pattern:
 
 ```bash
 {dataset}_{tag}_{dsttype}_grl.list
 ```
 
+Lists from earlier productions are kept in [`grls/previous_versions/{dataset}/`](grls/previous_versions/). They are outdated and are there for reference only.
 
 You will not need to run the generator yourself unless you want to create a custom GRL with different cuts. If you do want to generate your own GRL, see the instructions below. 
 
-**Note: The scripts in `scripts/` are pre-configured to produce the GRLs currently in `grls/`. They use extensive memory thorough psql queries. If something is wrong with a current GRL, let me know and I can fix the script and re-run it.**
+**Note: The scripts in `scripts/` are pre-configured to produce the GRLs currently in `grls/current/`. They use extensive memory thorough psql queries. If something is wrong with a current GRL, let me know and I can fix the script and re-run it.**
 
 
 ## Current GRLs
 
-| Dataset | Tag | DST Type | MB Bit | Events | Runs | Name |
-|---------|-----|----------|--------|--------|------|-------|
-| `run2pp` | `ana509_2024p022_v001` | `DST_CALOFITTING` | 10 | 19,822,421,631 | 1,564 | `run2pp_ana509_2024p022_v001_dst_calofitting_grl.list` |
-| `run2auau` | `ana509_2024p022_v001` | `DST_CALOFITTING` | 10 | 759,481,790 | 110 | `run2auau_ana509_2024p022_v001_dst_calofitting_grl.list` |
-| `run3pp` | `new_newcdbtag_v008` | `DST_CALOFITTING` | 12 | 6,527,498,042 | 788 | `run3pp_new_newcdbtag_v008_dst_calofitting_grl.list` |
-| `run3auau` | `pro001_pcdb001_v001` | `DST_CALOFITTING` | 12 | 41,875,724,879 | 2,776 | `run3auau_pro001_pcdb001_v001_dst_calofitting_grl.list` | 
-| `run3oo` | `pro001_pcdb001_v001` | `DST_CALOFITTING` | 12 | 3,155,202,320 | 133 | `run3oo_new_newcdbtag_v008_dst_calofitting_grl.list` |
+| Dataset | Tag | DST Type | MB Bit | Runs | Events | MB Scaled | Name (in `grls/current/`) |
+|---------|-----|----------|--------|------|--------|-----------|---------------------------|
+| `run2pp` | `ana509_2024p022_v001` | `DST_CALOFITTING` | 10 | 1,564 | 19,822,421,631 | 1,975,990,654 | `run2pp_ana509_2024p022_v001_dst_calofitting_grl.list` |
+| `run2auau` | `pro001_pcdb001_v001` | `DST_CALOFITTING` | 10 | 132 | 1,177,552,401 | 762,640,438 | `run2auau_pro001_pcdb001_v001_dst_calofitting_grl.list` |
+| `run3pp` | `pro001_pcdb001_v001` | `DST_CALOFITTING` | 12 | 696 | 20,109,860,850 | 6,754,406,537 | `run3pp_pro001_pcdb001_v001_dst_calofitting_grl.list` |
+| `run3auau` | `pro001_pcdb001_v001` | `DST_CALOFITTING` | 12 | 2,776 | 53,007,238,064 | 41,875,724,879 | `run3auau_pro001_pcdb001_v001_dst_calofitting_grl.list` |
+| `run3oo` | `pro001_pcdb001_v001` | `DST_CALOFITTING` | 12 | 133 | 3,155,202,320 | 1,492,332,803 | `run3oo_pro001_pcdb001_v001_dst_calofitting_grl.list` |
+
+- **Events**: events in the FileCatalog for this tag and DST type, summed over the runs in the list.
+- **MB Scaled**: GL1 scaled count of the MB trigger bit, summed over the runs in the list.
 
 
 
@@ -34,7 +37,7 @@ Generates Good Run Lists (GRLs) by querying the DAQ, FileCatalog, and Production
 ```bash
 source setup.sh
 ./runListGen.py --dataset run3pp \
-  --tag new_newcdbtag_v008 \
+  --tag pro001_pcdb001_v001 \
   --dsttype DST_CALOFITTING \
   --subsystems hcal emcal mbd \
   --min_bias_triggers 12 \
@@ -62,7 +65,7 @@ This loads the sPHENIX environment and sets `RUNLISTGEN_EXE`.
 | Argument | Description |
 |----------|-------------|
 | `--dataset` | `run2pp`, `run2auau`, `run3pp`, `run3auau`, `run3oo` |
-| `--tag` | Production tag (e.g., `ana509_2024p022_v001`, `new_newcdbtag_v008`) |
+| `--tag` | Production tag (e.g., `pro001_pcdb001_v001`, `ana509_2024p022_v001`) |
 | `--dsttype` | DST type (e.g., `DST_CALOFITTING`) |
 
 If you need to get a specific production tag, use this command to get all tags of a given dataset:
@@ -105,6 +108,8 @@ Pre-configured scripts in `scripts/`. Run with:
 source setup.sh
 cd scripts && bash run3pp.sh
 ```
+
+Each script writes its output to `scripts/{dataset}/`. The `*_grl.list` file from there is what gets copied to `grls/current/`.
 
 
 
