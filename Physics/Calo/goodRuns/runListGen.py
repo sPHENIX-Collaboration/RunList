@@ -4,7 +4,8 @@ import sys
 import os
 import re
 import argparse
-from typing import Any, Dict, List, Optional, Tuple, Callable
+from typing import Any, Dict, List, Optional, Set, Tuple, Callable
+import itertools
 import json
 
 import psycopg2
@@ -483,22 +484,30 @@ def events_sum(rows: List[Dict[str, Any]], events_by_run: Optional[Dict[int, int
         tot += int(events_by_run.get(run, 0))
     return tot
 
-def cutflow_line(label: str, rows: List[Dict[str, Any]], events_by_run: Optional[Dict[int, int]] = None) -> Dict[str, Any]:
+def cutflow_line(
+    label: str,
+    rows: List[Dict[str, Any]],
+    mb_bits: List[Any],
+    events_by_run: Optional[Dict[int, int]] = None,
+) -> Dict[str, Any]:
     return {
         "stage": label,
         "runs": len(rows),
         "events": events_sum(rows, events_by_run=events_by_run),
-        "mb_scaled": mb_scaled_sum(rows, bit=12),
+        "mb_scaled": [int(mb_scaled_sum(rows, bit=b)) for b in mb_bits],
     }
 
 def print_cutflow_table(
     lines: List[Dict[str, Any]],
     title: str,
     *,
+    mb_bit_labels: Optional[List[Any]] = None,
     stage_width: int = 44,
     include_removed: bool = True,
     include_eff: bool = True,
 ) -> None:
+    """mb_scaled in each line is a list with one entry per MB bit; mb_bit_labels
+    gives the trigger bit of each entry for the column headers."""
     print_section(title)
 
 
@@ -511,8 +520,12 @@ def print_cutflow_table(
         if isinstance(mb, list):
             for i in range(len(mb)):
                 mb_bits.add(i)
+    mb_widths: Dict[int, int] = {}
     for b in sorted(mb_bits):
-        hdr += f" {'MB_scaled_bit'+str(b):>12s}"
+        bit_label = mb_bit_labels[b] if (mb_bit_labels and b < len(mb_bit_labels)) else b
+        col = f"MB_scaled_bit{bit_label}"
+        mb_widths[b] = max(14, len(col))
+        hdr += f" {col:>{mb_widths[b]}s}"
 
     print(hdr)
     print("-" * len(hdr))
@@ -532,7 +545,7 @@ def print_cutflow_table(
         output= f"{stage:{stage_width}s} {fmt_int(runs):>8s} {col_removed} {col_eff} {fmt_int(ev):>14s}"
         for b in sorted(mb_bits):
             mb_val = mb[b] if (isinstance(mb, list) and b < len(mb)) else 0
-            output += f" {fmt_int(mb_val):>12s}"
+            output += f" {fmt_int(mb_val):>{mb_widths[b]}s}"
         print(output)
         # print(
             # f"{stage:{stage_width}s} "
@@ -852,12 +865,13 @@ def _strip_outer_quotes(s: str) -> str:
         return s[1:-1]
     return s
 
-def compile_qa_predicates(preds: List[str]) -> List[Callable[[Dict[str, Any]], bool]]:
+def compile_qa_predicates(preds: List[str]) -> List[Tuple[str, str, Callable[[Dict[str, Any]], bool]]]:
     """
     Each predicate string is evaluated on a merged row dict.
     Field maps to '<field>_status' unless it already ends with _status/_reason/etc.
+    Returns (predicate text, row key it reads, test function) per predicate.
     """
-    compiled: List[Callable[[Dict[str, Any]], bool]] = []
+    compiled: List[Tuple[str, str, Callable[[Dict[str, Any]], bool]]] = []
 
     for raw in preds:
         expr = raw.strip()
@@ -950,30 +964,210 @@ def compile_qa_predicates(preds: List[str]) -> List[Callable[[Dict[str, Any]], b
 
             return fn
 
-        compiled.append(_make_fn(key, op, value))
+        compiled.append((expr, key, _make_fn(key, op, value)))
 
     return compiled
 
+def _row_events(r: Dict[str, Any]) -> int:
+    return int(r.get("events_sum", 0) or 0)
+
+def _qa_value_str(r: Dict[str, Any], key: str) -> str:
+    val = r.get(key)
+    return "NULL" if val is None else str(val)
+
+def _qa_short_names(compiled: List[Tuple[str, str, Any]]) -> List[str]:
+    """Short label per predicate: the subsystem (emcal, ohcal_auto, ...), or the
+    full predicate text when two predicates read the same column."""
+    names = [key[: -len("_status")] if key.endswith("_status") else key for (_, key, _) in compiled]
+    if len(set(names)) != len(names):
+        names = [expr for (expr, _, _) in compiled]
+    return names
+
 def apply_requireQA(rows: List[Dict[str, Any]], preds: List[str]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
-    fns = compile_qa_predicates(preds)
-    if not fns:
-        return rows, {"initial": len(rows), "final": len(rows), "removed": 0}
+    """
+    Apply all QA predicates (a run must pass every one).
 
-    kept: List[Dict[str, Any]] = []
-    removed: List[int] = []
-    for r in rows:
-        ok = True
-        for fn in fns:
-            if not fn(r):
-                ok = False
-                break
-        if ok:
-            kept.append(r)
-        else:
-            removed.append(r["runnumber"])
+    Every predicate is tested on every run, so the report says which predicates
+    each removed run failed, not only the first one:
+      rep["predicates"] : per predicate, the runs failing it on its own, how many
+                          fail only that predicate, and the failing values
+                          (JSON-safe; written to the cutflow report)
+      rep["combinations"]: removed runs grouped by the exact set of predicates
+                          they fail (all of them, each pair, ..., one only); every
+                          removed run is in exactly one group (JSON-safe)
+      rep["sequential"] : (predicate, rows still passing) after applying the
+                          predicates one at a time in the given order (for the cutflow table)
+    """
+    compiled = compile_qa_predicates(preds)
+    if not compiled:
+        return rows, {"initial": len(rows), "final": len(rows), "removed": 0, "removed_runs": [],
+                      "failed_all": 0, "predicates": [], "combinations": [], "sequential": []}
 
-    rep = {"initial": len(rows), "final": len(kept), "removed": len(rows) - len(kept), "removed_runs": removed}
+    fails = [[not fn(r) for (_, _, fn) in compiled] for r in rows]
+    kept = [r for r, f in zip(rows, fails) if not any(f)]
+    removed = [int(r["runnumber"]) for r, f in zip(rows, fails) if any(f)]
+
+    pred_reports: List[Dict[str, Any]] = []
+    for i, (expr, key, _) in enumerate(compiled):
+        reason_key = key[: -len("_status")] + "_reason" if key.endswith("_status") else None
+        failed_runs: List[Dict[str, Any]] = []
+        by_value: Dict[str, int] = {}
+        only_this = 0
+        events_failed = 0
+        for r, f in zip(rows, fails):
+            if not f[i]:
+                continue
+            val_s = _qa_value_str(r, key)
+            by_value[val_s] = by_value.get(val_s, 0) + 1
+            events_failed += _row_events(r)
+            if sum(f) == 1:
+                only_this += 1
+            failed_runs.append({
+                "runnumber": int(r["runnumber"]),
+                "value": val_s,
+                "reason": r.get(reason_key) if reason_key else None,
+                "events": _row_events(r),
+            })
+        pred_reports.append({
+            "predicate": expr,
+            "field": key,
+            "failed": len(failed_runs),
+            "failed_only_this": only_this,
+            "events_failed": events_failed,
+            "failed_by_value": dict(sorted(by_value.items(), key=lambda kv: (-kv[1], kv[0]))),
+            "failed_runs": failed_runs,
+        })
+
+    # exact failure pattern per removed run: (indices of the predicates it fails)
+    names = _qa_short_names(compiled)
+    by_pattern: Dict[Tuple[int, ...], List[int]] = {}
+    for j, f in enumerate(fails):
+        pattern = tuple(i for i, failed in enumerate(f) if failed)
+        if pattern:
+            by_pattern.setdefault(pattern, []).append(j)
+
+    # With few predicates list every combination (zeros included) so the table is
+    # complete; with many, only the combinations that actually occur.
+    patterns: Set[Tuple[int, ...]] = set(by_pattern)
+    if len(compiled) <= 4:
+        for k in range(1, len(compiled) + 1):
+            patterns.update(itertools.combinations(range(len(compiled)), k))
+
+    combo_reports: List[Dict[str, Any]] = []
+    for pattern in sorted(patterns, key=lambda p: (-len(p), p)):
+        js = by_pattern.get(pattern, [])
+        combo_reports.append({
+            "label": " + ".join(names[i] for i in pattern),
+            "predicates": [compiled[i][0] for i in pattern],
+            "n_predicates_failed": len(pattern),
+            "runs": len(js),
+            "events": sum(_row_events(rows[j]) for j in js),
+            "failed_runs": [{
+                "runnumber": int(rows[j]["runnumber"]),
+                "values": [_qa_value_str(rows[j], compiled[i][1]) for i in pattern],
+                "events": _row_events(rows[j]),
+            } for j in js],
+        })
+
+    sequential: List[Tuple[str, List[Dict[str, Any]]]] = []
+    remaining = list(range(len(rows)))
+    for i, (expr, _, _) in enumerate(compiled):
+        remaining = [j for j in remaining if not fails[j][i]]
+        sequential.append((expr, [rows[j] for j in remaining]))
+
+    rep = {
+        "initial": len(rows),
+        "final": len(kept),
+        "removed": len(rows) - len(kept),
+        "removed_runs": removed,
+        "n_predicates": len(compiled),
+        "failed_all": sum(1 for f in fails if all(f)),
+        "predicates": pred_reports,
+        "combinations": combo_reports,
+        "sequential": sequential,
+    }
     return kept, rep
+
+def _n_runs(n: int) -> str:
+    return f"{n:,} run" + ("" if n == 1 else "s")
+
+def print_qa_failure_report(rep: Dict[str, Any], stage_width: int = 44, runs_per_line: int = 12) -> None:
+    preds = rep.get("predicates", [])
+    if not preds:
+        return
+
+    print_section("Offline status failures (each predicate on its own)")
+    print(f"Input runs   : {rep['initial']:,}")
+    print(f"Failed any   : {rep['removed']:,}")
+    print(f"Failed all   : {rep['failed_all']:,}")
+    print(f"Passed all   : {rep['final']:,}")
+    print()
+    hdr = f"{'Predicate':{stage_width}s} {'Failed':>8s} {'Only':>8s} {'Events':>14s}  Failed by value"
+    print(hdr)
+    print("-" * len(hdr))
+    for p in preds:
+        vals = ", ".join(f"{v} {n:,}" for v, n in p["failed_by_value"].items()) or "-"
+        print(
+            f"{fmt_stage(p['predicate'], width=stage_width)} "
+            f"{fmt_int(p['failed']):>8s} "
+            f"{fmt_int(p['failed_only_this']):>8s} "
+            f"{fmt_int(p['events_failed']):>14s}  {vals}"
+        )
+    print("(Only = runs that fail this predicate and pass all the others)")
+    print("(NULL = no QA result. emcal/ohcal/ihcal already fall back to the _auto status "
+          "when the manual one is unset, so NULL there means neither is set)")
+
+    print_section("Offline status failures (run lists)")
+    for p in preds:
+        if not p["failed"]:
+            print(f"- {p['predicate']}: no failures")
+            continue
+        print(f"- {p['predicate']}: {_n_runs(p['failed'])}")
+        for val in p["failed_by_value"]:
+            runs = [fr["runnumber"] for fr in p["failed_runs"] if fr["value"] == val]
+            print(f"    {val} ({len(runs):,}):")
+            for k in range(0, len(runs), runs_per_line):
+                print("      " + " ".join(str(x) for x in runs[k:k + runs_per_line]))
+
+    combos = rep.get("combinations", [])
+    if not combos:
+        return
+    n_preds = int(rep.get("n_predicates", 0))
+
+    def _combo_label(c: Dict[str, Any]) -> str:
+        if n_preds > 1 and c["n_predicates_failed"] == n_preds:
+            return f"{c['label']} (all)"
+        if c["n_predicates_failed"] == 1:
+            return f"{c['label']} only"
+        return c["label"]
+
+    print_section("Offline status failure combinations (each run counted once)")
+    hdr = f"{'Fails exactly':{stage_width}s} {'Runs':>8s} {'Events':>14s}"
+    print(hdr)
+    print("-" * len(hdr))
+    for c in combos:
+        print(f"{fmt_stage(_combo_label(c), width=stage_width)} {fmt_int(c['runs']):>8s} {fmt_int(c['events']):>14s}")
+    print("-" * len(hdr))
+    print(f"{fmt_stage('Total (= failed any)', width=stage_width)} "
+          f"{fmt_int(sum(c['runs'] for c in combos)):>8s} "
+          f"{fmt_int(sum(c['events'] for c in combos)):>14s}")
+    note = "(A run under 'a + b' fails those predicates and passes every other one"
+    if n_preds > 4:
+        note += "; combinations not listed have no runs"
+    print(note + ")")
+
+    print_section("Offline status failure combinations (run lists, by failing values)")
+    for c in combos:
+        if not c["runs"]:
+            continue
+        print(f"- {_combo_label(c)}: {_n_runs(c['runs'])}")
+        groups: Dict[str, List[int]] = {}
+        for fr in c["failed_runs"]:
+            groups.setdefault(" / ".join(fr["values"]), []).append(fr["runnumber"])
+        for vals, runs in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+            print(f"    {vals} ({len(runs):,}):")
+            for k in range(0, len(runs), runs_per_line):
+                print("      " + " ".join(str(x) for x in runs[k:k + runs_per_line]))
 
 # -------------------------------------------------------------------------
 # Main
@@ -1148,6 +1342,9 @@ def main() -> int:
     l0args["_store_rows_after"] = (args.l0_report == "detailed")
     l0args["_store_removed_runs"] = (args.l0_report == "detailed")
 
+    # MB trigger bits whose scaled counts are reported in every cutflow table
+    mb_trig_bits = list(l0args.get("min_bias_triggers", []))
+
     subsystem_map = parse_subsystems(args.subsystems)
     qa_cols = list(subsystem_map["offlineQA"])
     extraQA = _get_subsystems_from_predicates(args.offline_status)
@@ -1262,11 +1459,15 @@ def main() -> int:
                 "stage": st["cut"],
                 "runs": int(st["after"]),
                 "events": int(ev),
-                # "mb_scaled": [int(st.get("mb_scaled_after", 0))] if st.get("mb_scaled_after") is not None else None,
-                "mb_scaled": [int(mb_scaled_sum(daq_rows, bit=b)) for b in l0args.get("min_bias_triggers", [])],
+                # runs surviving this step (apply_l0_cuts already summed them per MB bit)
+                "mb_scaled": [int(x) for x in st["mb_scaled_after"]],
             })
 
-        print_cutflow_table(l0_lines, title="L0 Cutflow (DAQ cuts; FC-matched events shown)")
+        print_cutflow_table(
+            l0_lines,
+            title="L0 Cutflow (DAQ cuts; FC-matched events shown)",
+            mb_bit_labels=mb_trig_bits,
+        )
 
         if args.l0_report == "detailed":
             print_section("L0 cut failures (run lists)")
@@ -1312,21 +1513,28 @@ def main() -> int:
 
     # --- Post-L0 -> QA cutflow (start where events are meaningful)
     post_lines: List[Dict[str, Any]] = []
-    post_lines.append(cutflow_line("Merged: FC ∩ DAQ(L0) ∩ PROD", merged_rows))
+    post_lines.append(cutflow_line("Merged: FC ∩ DAQ(L0) ∩ PROD", merged_rows, mb_trig_bits))
 
     filtered_rows = merged_rows
 
     # reco_min_events cut
     if args.min_reco_events and args.min_reco_events > 0:
         filtered_rows = [r for r in filtered_rows if int(r.get("events_sum", 0) or 0) >= int(args.min_reco_events)]
-        post_lines.append(cutflow_line(f"min_reco_events >= {args.min_reco_events:,}", filtered_rows))
+        post_lines.append(cutflow_line(f"min_reco_events >= {args.min_reco_events:,}", filtered_rows, mb_trig_bits))
 
-    # requireQA predicates
+    # requireQA predicates: one cutflow line per predicate, applied in order
+    qa_rep: Dict[str, Any] = {}
     if args.offline_status:
-        filtered_rows, _rep = apply_requireQA(filtered_rows, args.offline_status)
-        post_lines.append(cutflow_line("offline status predicates", filtered_rows))
+        filtered_rows, qa_rep = apply_requireQA(filtered_rows, args.offline_status)
+        for expr, rows_after in qa_rep["sequential"]:
+            post_lines.append(cutflow_line(f"QA: {expr}", rows_after, mb_trig_bits))
 
-    print_cutflow_table(post_lines, title="Cutflow (Merged -> reco_min_events -> QA)")
+    print_cutflow_table(
+        post_lines,
+        title="Cutflow (Merged -> reco_min_events -> QA)",
+        mb_bit_labels=mb_trig_bits,
+    )
+    print_qa_failure_report(qa_rep)
 
     # Totals after QA filtering
     total_events = int(sum(int(r.get("events_sum", 0) or 0) for r in filtered_rows))
@@ -1350,7 +1558,12 @@ def main() -> int:
     cut_flow_report_file = f"{args.prefix}{args.dataset}_{args.tag}_{args.dsttype.lower()}_cutflow_report.json"
     try:
         with open(cut_flow_report_file, "w", encoding="utf-8") as cff:
-            json.dump({"l0_cutflow": l0_report, "post_l0_cutflow": post_lines}, cff, indent=2)
+            json.dump({
+                "l0_cutflow": l0_report,
+                "post_l0_cutflow": post_lines,
+                "offline_status_failures": qa_rep.get("predicates", []),
+                "offline_status_failure_combinations": qa_rep.get("combinations", []),
+            }, cff, indent=2)
         print_section("Artifacts")
         print(f"Cutflow report JSON: {cut_flow_report_file}")
     except Exception as e:

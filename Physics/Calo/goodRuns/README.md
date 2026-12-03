@@ -148,7 +148,7 @@ Operators: `==`, `<>`, `IN`, `NOT IN`, `IS NULL`, `IS NOT NULL`
 
 Status values: `GOLDEN`, `BAD`, `QUESTIONABLE`
 
-For calorimeters, both manual (`emcal`) and auto (`emcal_auto`) columns exist.
+For calorimeters, both manual (`emcal`) and auto (`emcal_auto`) columns exist. A predicate on `emcal`, `ohcal` or `ihcal` uses the manual status when it is set and falls back to the `_auto` status when it is not (the table default, `BAD` with no notes). If both are set and disagree, the manual status wins. A run with neither set has status `NULL` and fails every `==`, `<>` and `IN` predicate.
 
 ## Cutflow
 
