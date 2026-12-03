@@ -114,19 +114,1992 @@
       "stage": "Merged: FC \u2229 DAQ(L0) \u2229 PROD",
       "runs": 809,
       "events": 23169267036,
-      "mb_scaled": 7785506975
+      "mb_scaled": [
+        7785506975
+      ]
     },
     {
       "stage": "min_reco_events >= 1,000,000",
       "runs": 809,
       "events": 23169267036,
-      "mb_scaled": 7785506975
+      "mb_scaled": [
+        7785506975
+      ]
     },
     {
-      "stage": "offline status predicates",
+      "stage": "QA: emcal == GOLDEN",
+      "runs": 720,
+      "events": 20702155816,
+      "mb_scaled": [
+        6971211992
+      ]
+    },
+    {
+      "stage": "QA: ohcal == GOLDEN",
+      "runs": 697,
+      "events": 20152475068,
+      "mb_scaled": [
+        6769516609
+      ]
+    },
+    {
+      "stage": "QA: ihcal == GOLDEN",
       "runs": 696,
       "events": 20109860850,
-      "mb_scaled": 6754406537
+      "mb_scaled": [
+        6754406537
+      ]
+    }
+  ],
+  "offline_status_failures": [
+    {
+      "predicate": "emcal == GOLDEN",
+      "field": "emcal_status",
+      "failed": 89,
+      "failed_only_this": 63,
+      "events_failed": 2467111220,
+      "failed_by_value": {
+        "QUESTIONABLE": 41,
+        "BAD": 26,
+        "NULL": 22
+      },
+      "failed_runs": [
+        {
+          "runnumber": 79345,
+          "value": "NULL",
+          "reason": null,
+          "events": 14309927
+        },
+        {
+          "runnumber": 79363,
+          "value": "NULL",
+          "reason": null,
+          "events": 6636164
+        },
+        {
+          "runnumber": 79439,
+          "value": "NULL",
+          "reason": null,
+          "events": 39261124
+        },
+        {
+          "runnumber": 79442,
+          "value": "NULL",
+          "reason": null,
+          "events": 9530820
+        },
+        {
+          "runnumber": 79482,
+          "value": "NULL",
+          "reason": null,
+          "events": 15144540
+        },
+        {
+          "runnumber": 79506,
+          "value": "BAD",
+          "reason": "Bit shifted hot tower\r\nBAD EMCal correlation",
+          "events": 6465225
+        },
+        {
+          "runnumber": 79507,
+          "value": "BAD",
+          "reason": "Bit shifted hot tower\r\nBAD EMCal correlation",
+          "events": 25563558
+        },
+        {
+          "runnumber": 79508,
+          "value": "BAD",
+          "reason": "BAD EMCal correlation",
+          "events": 19296510
+        },
+        {
+          "runnumber": 79510,
+          "value": "BAD",
+          "reason": "BAD EMCal correlation",
+          "events": 23929258
+        },
+        {
+          "runnumber": 79511,
+          "value": "BAD",
+          "reason": "bit shifted hot tower\r\nBAD EMCal correlation",
+          "events": 11775738
+        },
+        {
+          "runnumber": 79512,
+          "value": "BAD",
+          "reason": "bit shifted hot tower\r\nBAD EMCal correlation",
+          "events": 39175790
+        },
+        {
+          "runnumber": 79514,
+          "value": "BAD",
+          "reason": "bit shifted hot tower\r\nBAD EMCal correlation",
+          "events": 38371158
+        },
+        {
+          "runnumber": 79515,
+          "value": "BAD",
+          "reason": "bit shifted hot tower\r\nBAD EMCal correlation",
+          "events": 37805136
+        },
+        {
+          "runnumber": 79629,
+          "value": "NULL",
+          "reason": null,
+          "events": 46393791
+        },
+        {
+          "runnumber": 79630,
+          "value": "NULL",
+          "reason": null,
+          "events": 19775127
+        },
+        {
+          "runnumber": 79807,
+          "value": "BAD",
+          "reason": "decorrelated",
+          "events": 21846127
+        },
+        {
+          "runnumber": 79808,
+          "value": "BAD",
+          "reason": "decorrelated",
+          "events": 42686326
+        },
+        {
+          "runnumber": 79820,
+          "value": "NULL",
+          "reason": null,
+          "events": 42546339
+        },
+        {
+          "runnumber": 79821,
+          "value": "BAD",
+          "reason": "de-correlated\r\nbit shifted hot tower",
+          "events": 42560062
+        },
+        {
+          "runnumber": 79822,
+          "value": "BAD",
+          "reason": "bit shifted hot tower",
+          "events": 39350403
+        },
+        {
+          "runnumber": 79825,
+          "value": "BAD",
+          "reason": "de-correlated\r\nbit shifted hot tower",
+          "events": 21823576
+        },
+        {
+          "runnumber": 79919,
+          "value": "NULL",
+          "reason": null,
+          "events": 39411761
+        },
+        {
+          "runnumber": 79926,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 7459657
+        },
+        {
+          "runnumber": 79934,
+          "value": "NULL",
+          "reason": null,
+          "events": 40208964
+        },
+        {
+          "runnumber": 79984,
+          "value": "BAD",
+          "reason": "BadTowers",
+          "events": 8242347
+        },
+        {
+          "runnumber": 80135,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower\r\nCalo_QA correlation\r\nNo clear correlations. But the top figures seem unusual.",
+          "events": 33189136
+        },
+        {
+          "runnumber": 80136,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower.\r\nCalo_QA correlation\r\nNo clear correlations. But the top figures seem unusual.",
+          "events": 8640969
+        },
+        {
+          "runnumber": 80149,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 42550857
+        },
+        {
+          "runnumber": 80150,
+          "value": "NULL",
+          "reason": null,
+          "events": 43079877
+        },
+        {
+          "runnumber": 80151,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 17336086
+        },
+        {
+          "runnumber": 80152,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 42973993
+        },
+        {
+          "runnumber": 80158,
+          "value": "NULL",
+          "reason": null,
+          "events": 34531981
+        },
+        {
+          "runnumber": 80245,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower\r\nCalo_QA correlation\r\nNo clear correlations. But the top figures seem unusual",
+          "events": 34025093
+        },
+        {
+          "runnumber": 80249,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower\r\nCalo_QA correlation\r\nNo clear correlations. But the top figures seem unusual.",
+          "events": 30177442
+        },
+        {
+          "runnumber": 80251,
+          "value": "BAD",
+          "reason": "bit shifted hot tower\r\nCalo_QA correlation\r\nNo clear correlations. But the top figures seem unusual.",
+          "events": 10607346
+        },
+        {
+          "runnumber": 80254,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 42895025
+        },
+        {
+          "runnumber": 80255,
+          "value": "BAD",
+          "reason": "bit shifted hot tower",
+          "events": 39300931
+        },
+        {
+          "runnumber": 80258,
+          "value": "QUESTIONABLE",
+          "reason": null,
+          "events": 39444107
+        },
+        {
+          "runnumber": 80259,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 9615829
+        },
+        {
+          "runnumber": 80267,
+          "value": "QUESTIONABLE",
+          "reason": null,
+          "events": 7716589
+        },
+        {
+          "runnumber": 80268,
+          "value": "NULL",
+          "reason": null,
+          "events": 38659568
+        },
+        {
+          "runnumber": 80289,
+          "value": "BAD",
+          "reason": "de-correlation\r\nbit shifted hot towers",
+          "events": 43062391
+        },
+        {
+          "runnumber": 80290,
+          "value": "QUESTIONABLE",
+          "reason": "de-correlation\r\nbit shifted hot towers",
+          "events": 17789289
+        },
+        {
+          "runnumber": 80292,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot towers",
+          "events": 11922933
+        },
+        {
+          "runnumber": 80293,
+          "value": "BAD",
+          "reason": "bit shifted hot towers",
+          "events": 18192681
+        },
+        {
+          "runnumber": 80535,
+          "value": "BAD",
+          "reason": "de-correlation\r\nbit shifted hot towers",
+          "events": 7352377
+        },
+        {
+          "runnumber": 80536,
+          "value": "BAD",
+          "reason": "de-correlation\r\nbit shifted hot towers",
+          "events": 17189854
+        },
+        {
+          "runnumber": 80537,
+          "value": "BAD",
+          "reason": "de-correlation\r\nbit shifted hot towers",
+          "events": 21120396
+        },
+        {
+          "runnumber": 80751,
+          "value": "BAD",
+          "reason": "BadTowers",
+          "events": 11076409
+        },
+        {
+          "runnumber": 80753,
+          "value": "BAD",
+          "reason": "BadTowers",
+          "events": 11615744
+        },
+        {
+          "runnumber": 80784,
+          "value": "NULL",
+          "reason": null,
+          "events": 12187758
+        },
+        {
+          "runnumber": 80865,
+          "value": "BAD",
+          "reason": "NotEnoughEventsBadTowers",
+          "events": 39242792
+        },
+        {
+          "runnumber": 80922,
+          "value": "BAD",
+          "reason": "NotEnoughEventsBadTowers",
+          "events": 42430823
+        },
+        {
+          "runnumber": 81075,
+          "value": "NULL",
+          "reason": null,
+          "events": 17398795
+        },
+        {
+          "runnumber": 81076,
+          "value": "NULL",
+          "reason": null,
+          "events": 17586656
+        },
+        {
+          "runnumber": 81077,
+          "value": "NULL",
+          "reason": null,
+          "events": 15845983
+        },
+        {
+          "runnumber": 81079,
+          "value": "NULL",
+          "reason": null,
+          "events": 42867008
+        },
+        {
+          "runnumber": 81080,
+          "value": "NULL",
+          "reason": null,
+          "events": 42637187
+        },
+        {
+          "runnumber": 81081,
+          "value": "NULL",
+          "reason": null,
+          "events": 42700474
+        },
+        {
+          "runnumber": 81082,
+          "value": "NULL",
+          "reason": null,
+          "events": 21429882
+        },
+        {
+          "runnumber": 81299,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 17146760
+        },
+        {
+          "runnumber": 81308,
+          "value": "BAD",
+          "reason": "NotEnoughEventsBadTowers",
+          "events": 28639386
+        },
+        {
+          "runnumber": 81389,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 23087502
+        },
+        {
+          "runnumber": 81390,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 44653679
+        },
+        {
+          "runnumber": 81391,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 13615628
+        },
+        {
+          "runnumber": 81392,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 36987512
+        },
+        {
+          "runnumber": 81394,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 7225045
+        },
+        {
+          "runnumber": 81396,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 6590416
+        },
+        {
+          "runnumber": 81397,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 37906691
+        },
+        {
+          "runnumber": 81409,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 43110810
+        },
+        {
+          "runnumber": 81410,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 42696839
+        },
+        {
+          "runnumber": 81411,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 40642773
+        },
+        {
+          "runnumber": 81412,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 37917587
+        },
+        {
+          "runnumber": 81413,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 9862324
+        },
+        {
+          "runnumber": 81414,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 18506579
+        },
+        {
+          "runnumber": 81415,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 12471200
+        },
+        {
+          "runnumber": 81416,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 33125345
+        },
+        {
+          "runnumber": 81417,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 31029219
+        },
+        {
+          "runnumber": 81423,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 37605441
+        },
+        {
+          "runnumber": 81424,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 42408365
+        },
+        {
+          "runnumber": 81425,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 42953581
+        },
+        {
+          "runnumber": 81427,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 42900873
+        },
+        {
+          "runnumber": 81428,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 42998432
+        },
+        {
+          "runnumber": 81429,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 10861718
+        },
+        {
+          "runnumber": 81430,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 38960370
+        },
+        {
+          "runnumber": 81431,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 36030460
+        },
+        {
+          "runnumber": 81448,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 21764721
+        },
+        {
+          "runnumber": 81566,
+          "value": "QUESTIONABLE",
+          "reason": "bit shifted hot tower",
+          "events": 29403074
+        },
+        {
+          "runnumber": 81668,
+          "value": "NULL",
+          "reason": null,
+          "events": 48045201
+        }
+      ]
+    },
+    {
+      "predicate": "ohcal == GOLDEN",
+      "field": "ohcal_status",
+      "failed": 49,
+      "failed_only_this": 23,
+      "events_failed": 1327518762,
+      "failed_by_value": {
+        "BAD": 26,
+        "NULL": 22,
+        "QUESTIONABLE": 1
+      },
+      "failed_runs": [
+        {
+          "runnumber": 79345,
+          "value": "NULL",
+          "reason": null,
+          "events": 14309927
+        },
+        {
+          "runnumber": 79363,
+          "value": "NULL",
+          "reason": null,
+          "events": 6636164
+        },
+        {
+          "runnumber": 79439,
+          "value": "NULL",
+          "reason": null,
+          "events": 39261124
+        },
+        {
+          "runnumber": 79442,
+          "value": "NULL",
+          "reason": null,
+          "events": 9530820
+        },
+        {
+          "runnumber": 79482,
+          "value": "NULL",
+          "reason": null,
+          "events": 15144540
+        },
+        {
+          "runnumber": 79629,
+          "value": "NULL",
+          "reason": null,
+          "events": 46393791
+        },
+        {
+          "runnumber": 79630,
+          "value": "NULL",
+          "reason": null,
+          "events": 19775127
+        },
+        {
+          "runnumber": 79705,
+          "value": "BAD",
+          "reason": "overall status bad",
+          "events": 43724027
+        },
+        {
+          "runnumber": 79706,
+          "value": "BAD",
+          "reason": "overall status bad",
+          "events": 16027681
+        },
+        {
+          "runnumber": 79707,
+          "value": "BAD",
+          "reason": "overall status bad",
+          "events": 27712282
+        },
+        {
+          "runnumber": 79708,
+          "value": "BAD",
+          "reason": "overall status bad",
+          "events": 39385933
+        },
+        {
+          "runnumber": 79736,
+          "value": "BAD",
+          "reason": "Hot tower",
+          "events": 7636773
+        },
+        {
+          "runnumber": 79737,
+          "value": "BAD",
+          "reason": "Hot towers",
+          "events": 13358570
+        },
+        {
+          "runnumber": 79820,
+          "value": "NULL",
+          "reason": null,
+          "events": 42546339
+        },
+        {
+          "runnumber": 79881,
+          "value": "BAD",
+          "reason": "7 hot towers",
+          "events": 10989056
+        },
+        {
+          "runnumber": 79903,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 11876504
+        },
+        {
+          "runnumber": 79906,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 39722997
+        },
+        {
+          "runnumber": 79917,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 19413373
+        },
+        {
+          "runnumber": 79919,
+          "value": "NULL",
+          "reason": null,
+          "events": 39411761
+        },
+        {
+          "runnumber": 79934,
+          "value": "NULL",
+          "reason": null,
+          "events": 40208964
+        },
+        {
+          "runnumber": 79937,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 42688556
+        },
+        {
+          "runnumber": 79938,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 38928235
+        },
+        {
+          "runnumber": 80150,
+          "value": "NULL",
+          "reason": null,
+          "events": 43079877
+        },
+        {
+          "runnumber": 80151,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 17336086
+        },
+        {
+          "runnumber": 80156,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 39269701
+        },
+        {
+          "runnumber": 80157,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 12034057
+        },
+        {
+          "runnumber": 80158,
+          "value": "NULL",
+          "reason": null,
+          "events": 34531981
+        },
+        {
+          "runnumber": 80159,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 11073957
+        },
+        {
+          "runnumber": 80160,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 11115804
+        },
+        {
+          "runnumber": 80161,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 21731502
+        },
+        {
+          "runnumber": 80180,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 39146414
+        },
+        {
+          "runnumber": 80183,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 18007147
+        },
+        {
+          "runnumber": 80187,
+          "value": "BAD",
+          "reason": "Overall status: bad run",
+          "events": 10367324
+        },
+        {
+          "runnumber": 80268,
+          "value": "NULL",
+          "reason": null,
+          "events": 38659568
+        },
+        {
+          "runnumber": 80396,
+          "value": "BAD",
+          "reason": "7 hot towers",
+          "events": 15106783
+        },
+        {
+          "runnumber": 80412,
+          "value": "QUESTIONABLE",
+          "reason": null,
+          "events": 43006768
+        },
+        {
+          "runnumber": 80476,
+          "value": "BAD",
+          "reason": "7 hot towers",
+          "events": 17357304
+        },
+        {
+          "runnumber": 80784,
+          "value": "NULL",
+          "reason": null,
+          "events": 12187758
+        },
+        {
+          "runnumber": 80865,
+          "value": "BAD",
+          "reason": "BadTowers",
+          "events": 39242792
+        },
+        {
+          "runnumber": 80922,
+          "value": "BAD",
+          "reason": "BadTowers",
+          "events": 42430823
+        },
+        {
+          "runnumber": 81075,
+          "value": "NULL",
+          "reason": null,
+          "events": 17398795
+        },
+        {
+          "runnumber": 81076,
+          "value": "NULL",
+          "reason": null,
+          "events": 17586656
+        },
+        {
+          "runnumber": 81077,
+          "value": "NULL",
+          "reason": null,
+          "events": 15845983
+        },
+        {
+          "runnumber": 81079,
+          "value": "NULL",
+          "reason": null,
+          "events": 42867008
+        },
+        {
+          "runnumber": 81080,
+          "value": "NULL",
+          "reason": null,
+          "events": 42637187
+        },
+        {
+          "runnumber": 81081,
+          "value": "NULL",
+          "reason": null,
+          "events": 42700474
+        },
+        {
+          "runnumber": 81082,
+          "value": "NULL",
+          "reason": null,
+          "events": 21429882
+        },
+        {
+          "runnumber": 81308,
+          "value": "BAD",
+          "reason": "BadTowers",
+          "events": 28639386
+        },
+        {
+          "runnumber": 81668,
+          "value": "NULL",
+          "reason": null,
+          "events": 48045201
+        }
+      ]
+    },
+    {
+      "predicate": "ihcal == GOLDEN",
+      "field": "ihcal_status",
+      "failed": 26,
+      "failed_only_this": 1,
+      "events_failed": 803116146,
+      "failed_by_value": {
+        "NULL": 22,
+        "BAD": 4
+      },
+      "failed_runs": [
+        {
+          "runnumber": 79345,
+          "value": "NULL",
+          "reason": null,
+          "events": 14309927
+        },
+        {
+          "runnumber": 79363,
+          "value": "NULL",
+          "reason": null,
+          "events": 6636164
+        },
+        {
+          "runnumber": 79439,
+          "value": "NULL",
+          "reason": null,
+          "events": 39261124
+        },
+        {
+          "runnumber": 79442,
+          "value": "NULL",
+          "reason": null,
+          "events": 9530820
+        },
+        {
+          "runnumber": 79482,
+          "value": "NULL",
+          "reason": null,
+          "events": 15144540
+        },
+        {
+          "runnumber": 79629,
+          "value": "NULL",
+          "reason": null,
+          "events": 46393791
+        },
+        {
+          "runnumber": 79630,
+          "value": "NULL",
+          "reason": null,
+          "events": 19775127
+        },
+        {
+          "runnumber": 79820,
+          "value": "NULL",
+          "reason": null,
+          "events": 42546339
+        },
+        {
+          "runnumber": 79899,
+          "value": "BAD",
+          "reason": "7 hot towers",
+          "events": 42614218
+        },
+        {
+          "runnumber": 79919,
+          "value": "NULL",
+          "reason": null,
+          "events": 39411761
+        },
+        {
+          "runnumber": 79934,
+          "value": "NULL",
+          "reason": null,
+          "events": 40208964
+        },
+        {
+          "runnumber": 80150,
+          "value": "NULL",
+          "reason": null,
+          "events": 43079877
+        },
+        {
+          "runnumber": 80158,
+          "value": "NULL",
+          "reason": null,
+          "events": 34531981
+        },
+        {
+          "runnumber": 80268,
+          "value": "NULL",
+          "reason": null,
+          "events": 38659568
+        },
+        {
+          "runnumber": 80784,
+          "value": "NULL",
+          "reason": null,
+          "events": 12187758
+        },
+        {
+          "runnumber": 80865,
+          "value": "BAD",
+          "reason": "BadTowers",
+          "events": 39242792
+        },
+        {
+          "runnumber": 80922,
+          "value": "BAD",
+          "reason": "BadTowers",
+          "events": 42430823
+        },
+        {
+          "runnumber": 81075,
+          "value": "NULL",
+          "reason": null,
+          "events": 17398795
+        },
+        {
+          "runnumber": 81076,
+          "value": "NULL",
+          "reason": null,
+          "events": 17586656
+        },
+        {
+          "runnumber": 81077,
+          "value": "NULL",
+          "reason": null,
+          "events": 15845983
+        },
+        {
+          "runnumber": 81079,
+          "value": "NULL",
+          "reason": null,
+          "events": 42867008
+        },
+        {
+          "runnumber": 81080,
+          "value": "NULL",
+          "reason": null,
+          "events": 42637187
+        },
+        {
+          "runnumber": 81081,
+          "value": "NULL",
+          "reason": null,
+          "events": 42700474
+        },
+        {
+          "runnumber": 81082,
+          "value": "NULL",
+          "reason": null,
+          "events": 21429882
+        },
+        {
+          "runnumber": 81308,
+          "value": "BAD",
+          "reason": "BadTowers",
+          "events": 28639386
+        },
+        {
+          "runnumber": 81668,
+          "value": "NULL",
+          "reason": null,
+          "events": 48045201
+        }
+      ]
+    }
+  ],
+  "offline_status_failure_combinations": [
+    {
+      "label": "emcal + ohcal + ihcal",
+      "predicates": [
+        "emcal == GOLDEN",
+        "ohcal == GOLDEN",
+        "ihcal == GOLDEN"
+      ],
+      "n_predicates_failed": 3,
+      "runs": 25,
+      "events": 760501928,
+      "failed_runs": [
+        {
+          "runnumber": 79345,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 14309927
+        },
+        {
+          "runnumber": 79363,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 6636164
+        },
+        {
+          "runnumber": 79439,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 39261124
+        },
+        {
+          "runnumber": 79442,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 9530820
+        },
+        {
+          "runnumber": 79482,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 15144540
+        },
+        {
+          "runnumber": 79629,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 46393791
+        },
+        {
+          "runnumber": 79630,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 19775127
+        },
+        {
+          "runnumber": 79820,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 42546339
+        },
+        {
+          "runnumber": 79919,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 39411761
+        },
+        {
+          "runnumber": 79934,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 40208964
+        },
+        {
+          "runnumber": 80150,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 43079877
+        },
+        {
+          "runnumber": 80158,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 34531981
+        },
+        {
+          "runnumber": 80268,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 38659568
+        },
+        {
+          "runnumber": 80784,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 12187758
+        },
+        {
+          "runnumber": 80865,
+          "values": [
+            "BAD",
+            "BAD",
+            "BAD"
+          ],
+          "events": 39242792
+        },
+        {
+          "runnumber": 80922,
+          "values": [
+            "BAD",
+            "BAD",
+            "BAD"
+          ],
+          "events": 42430823
+        },
+        {
+          "runnumber": 81075,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 17398795
+        },
+        {
+          "runnumber": 81076,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 17586656
+        },
+        {
+          "runnumber": 81077,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 15845983
+        },
+        {
+          "runnumber": 81079,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 42867008
+        },
+        {
+          "runnumber": 81080,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 42637187
+        },
+        {
+          "runnumber": 81081,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 42700474
+        },
+        {
+          "runnumber": 81082,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 21429882
+        },
+        {
+          "runnumber": 81308,
+          "values": [
+            "BAD",
+            "BAD",
+            "BAD"
+          ],
+          "events": 28639386
+        },
+        {
+          "runnumber": 81668,
+          "values": [
+            "NULL",
+            "NULL",
+            "NULL"
+          ],
+          "events": 48045201
+        }
+      ]
+    },
+    {
+      "label": "emcal + ohcal",
+      "predicates": [
+        "emcal == GOLDEN",
+        "ohcal == GOLDEN"
+      ],
+      "n_predicates_failed": 2,
+      "runs": 1,
+      "events": 17336086,
+      "failed_runs": [
+        {
+          "runnumber": 80151,
+          "values": [
+            "QUESTIONABLE",
+            "BAD"
+          ],
+          "events": 17336086
+        }
+      ]
+    },
+    {
+      "label": "emcal + ihcal",
+      "predicates": [
+        "emcal == GOLDEN",
+        "ihcal == GOLDEN"
+      ],
+      "n_predicates_failed": 2,
+      "runs": 0,
+      "events": 0,
+      "failed_runs": []
+    },
+    {
+      "label": "ohcal + ihcal",
+      "predicates": [
+        "ohcal == GOLDEN",
+        "ihcal == GOLDEN"
+      ],
+      "n_predicates_failed": 2,
+      "runs": 0,
+      "events": 0,
+      "failed_runs": []
+    },
+    {
+      "label": "emcal",
+      "predicates": [
+        "emcal == GOLDEN"
+      ],
+      "n_predicates_failed": 1,
+      "runs": 63,
+      "events": 1689273206,
+      "failed_runs": [
+        {
+          "runnumber": 79506,
+          "values": [
+            "BAD"
+          ],
+          "events": 6465225
+        },
+        {
+          "runnumber": 79507,
+          "values": [
+            "BAD"
+          ],
+          "events": 25563558
+        },
+        {
+          "runnumber": 79508,
+          "values": [
+            "BAD"
+          ],
+          "events": 19296510
+        },
+        {
+          "runnumber": 79510,
+          "values": [
+            "BAD"
+          ],
+          "events": 23929258
+        },
+        {
+          "runnumber": 79511,
+          "values": [
+            "BAD"
+          ],
+          "events": 11775738
+        },
+        {
+          "runnumber": 79512,
+          "values": [
+            "BAD"
+          ],
+          "events": 39175790
+        },
+        {
+          "runnumber": 79514,
+          "values": [
+            "BAD"
+          ],
+          "events": 38371158
+        },
+        {
+          "runnumber": 79515,
+          "values": [
+            "BAD"
+          ],
+          "events": 37805136
+        },
+        {
+          "runnumber": 79807,
+          "values": [
+            "BAD"
+          ],
+          "events": 21846127
+        },
+        {
+          "runnumber": 79808,
+          "values": [
+            "BAD"
+          ],
+          "events": 42686326
+        },
+        {
+          "runnumber": 79821,
+          "values": [
+            "BAD"
+          ],
+          "events": 42560062
+        },
+        {
+          "runnumber": 79822,
+          "values": [
+            "BAD"
+          ],
+          "events": 39350403
+        },
+        {
+          "runnumber": 79825,
+          "values": [
+            "BAD"
+          ],
+          "events": 21823576
+        },
+        {
+          "runnumber": 79926,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 7459657
+        },
+        {
+          "runnumber": 79984,
+          "values": [
+            "BAD"
+          ],
+          "events": 8242347
+        },
+        {
+          "runnumber": 80135,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 33189136
+        },
+        {
+          "runnumber": 80136,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 8640969
+        },
+        {
+          "runnumber": 80149,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 42550857
+        },
+        {
+          "runnumber": 80152,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 42973993
+        },
+        {
+          "runnumber": 80245,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 34025093
+        },
+        {
+          "runnumber": 80249,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 30177442
+        },
+        {
+          "runnumber": 80251,
+          "values": [
+            "BAD"
+          ],
+          "events": 10607346
+        },
+        {
+          "runnumber": 80254,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 42895025
+        },
+        {
+          "runnumber": 80255,
+          "values": [
+            "BAD"
+          ],
+          "events": 39300931
+        },
+        {
+          "runnumber": 80258,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 39444107
+        },
+        {
+          "runnumber": 80259,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 9615829
+        },
+        {
+          "runnumber": 80267,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 7716589
+        },
+        {
+          "runnumber": 80289,
+          "values": [
+            "BAD"
+          ],
+          "events": 43062391
+        },
+        {
+          "runnumber": 80290,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 17789289
+        },
+        {
+          "runnumber": 80292,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 11922933
+        },
+        {
+          "runnumber": 80293,
+          "values": [
+            "BAD"
+          ],
+          "events": 18192681
+        },
+        {
+          "runnumber": 80535,
+          "values": [
+            "BAD"
+          ],
+          "events": 7352377
+        },
+        {
+          "runnumber": 80536,
+          "values": [
+            "BAD"
+          ],
+          "events": 17189854
+        },
+        {
+          "runnumber": 80537,
+          "values": [
+            "BAD"
+          ],
+          "events": 21120396
+        },
+        {
+          "runnumber": 80751,
+          "values": [
+            "BAD"
+          ],
+          "events": 11076409
+        },
+        {
+          "runnumber": 80753,
+          "values": [
+            "BAD"
+          ],
+          "events": 11615744
+        },
+        {
+          "runnumber": 81299,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 17146760
+        },
+        {
+          "runnumber": 81389,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 23087502
+        },
+        {
+          "runnumber": 81390,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 44653679
+        },
+        {
+          "runnumber": 81391,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 13615628
+        },
+        {
+          "runnumber": 81392,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 36987512
+        },
+        {
+          "runnumber": 81394,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 7225045
+        },
+        {
+          "runnumber": 81396,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 6590416
+        },
+        {
+          "runnumber": 81397,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 37906691
+        },
+        {
+          "runnumber": 81409,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 43110810
+        },
+        {
+          "runnumber": 81410,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 42696839
+        },
+        {
+          "runnumber": 81411,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 40642773
+        },
+        {
+          "runnumber": 81412,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 37917587
+        },
+        {
+          "runnumber": 81413,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 9862324
+        },
+        {
+          "runnumber": 81414,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 18506579
+        },
+        {
+          "runnumber": 81415,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 12471200
+        },
+        {
+          "runnumber": 81416,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 33125345
+        },
+        {
+          "runnumber": 81417,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 31029219
+        },
+        {
+          "runnumber": 81423,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 37605441
+        },
+        {
+          "runnumber": 81424,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 42408365
+        },
+        {
+          "runnumber": 81425,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 42953581
+        },
+        {
+          "runnumber": 81427,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 42900873
+        },
+        {
+          "runnumber": 81428,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 42998432
+        },
+        {
+          "runnumber": 81429,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 10861718
+        },
+        {
+          "runnumber": 81430,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 38960370
+        },
+        {
+          "runnumber": 81431,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 36030460
+        },
+        {
+          "runnumber": 81448,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 21764721
+        },
+        {
+          "runnumber": 81566,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 29403074
+        }
+      ]
+    },
+    {
+      "label": "ohcal",
+      "predicates": [
+        "ohcal == GOLDEN"
+      ],
+      "n_predicates_failed": 1,
+      "runs": 23,
+      "events": 549680748,
+      "failed_runs": [
+        {
+          "runnumber": 79705,
+          "values": [
+            "BAD"
+          ],
+          "events": 43724027
+        },
+        {
+          "runnumber": 79706,
+          "values": [
+            "BAD"
+          ],
+          "events": 16027681
+        },
+        {
+          "runnumber": 79707,
+          "values": [
+            "BAD"
+          ],
+          "events": 27712282
+        },
+        {
+          "runnumber": 79708,
+          "values": [
+            "BAD"
+          ],
+          "events": 39385933
+        },
+        {
+          "runnumber": 79736,
+          "values": [
+            "BAD"
+          ],
+          "events": 7636773
+        },
+        {
+          "runnumber": 79737,
+          "values": [
+            "BAD"
+          ],
+          "events": 13358570
+        },
+        {
+          "runnumber": 79881,
+          "values": [
+            "BAD"
+          ],
+          "events": 10989056
+        },
+        {
+          "runnumber": 79903,
+          "values": [
+            "BAD"
+          ],
+          "events": 11876504
+        },
+        {
+          "runnumber": 79906,
+          "values": [
+            "BAD"
+          ],
+          "events": 39722997
+        },
+        {
+          "runnumber": 79917,
+          "values": [
+            "BAD"
+          ],
+          "events": 19413373
+        },
+        {
+          "runnumber": 79937,
+          "values": [
+            "BAD"
+          ],
+          "events": 42688556
+        },
+        {
+          "runnumber": 79938,
+          "values": [
+            "BAD"
+          ],
+          "events": 38928235
+        },
+        {
+          "runnumber": 80156,
+          "values": [
+            "BAD"
+          ],
+          "events": 39269701
+        },
+        {
+          "runnumber": 80157,
+          "values": [
+            "BAD"
+          ],
+          "events": 12034057
+        },
+        {
+          "runnumber": 80159,
+          "values": [
+            "BAD"
+          ],
+          "events": 11073957
+        },
+        {
+          "runnumber": 80160,
+          "values": [
+            "BAD"
+          ],
+          "events": 11115804
+        },
+        {
+          "runnumber": 80161,
+          "values": [
+            "BAD"
+          ],
+          "events": 21731502
+        },
+        {
+          "runnumber": 80180,
+          "values": [
+            "BAD"
+          ],
+          "events": 39146414
+        },
+        {
+          "runnumber": 80183,
+          "values": [
+            "BAD"
+          ],
+          "events": 18007147
+        },
+        {
+          "runnumber": 80187,
+          "values": [
+            "BAD"
+          ],
+          "events": 10367324
+        },
+        {
+          "runnumber": 80396,
+          "values": [
+            "BAD"
+          ],
+          "events": 15106783
+        },
+        {
+          "runnumber": 80412,
+          "values": [
+            "QUESTIONABLE"
+          ],
+          "events": 43006768
+        },
+        {
+          "runnumber": 80476,
+          "values": [
+            "BAD"
+          ],
+          "events": 17357304
+        }
+      ]
+    },
+    {
+      "label": "ihcal",
+      "predicates": [
+        "ihcal == GOLDEN"
+      ],
+      "n_predicates_failed": 1,
+      "runs": 1,
+      "events": 42614218,
+      "failed_runs": [
+        {
+          "runnumber": 79899,
+          "values": [
+            "BAD"
+          ],
+          "events": 42614218
+        }
+      ]
     }
   ]
 }
