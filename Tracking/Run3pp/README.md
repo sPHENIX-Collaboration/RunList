@@ -51,7 +51,7 @@ The detailed run-by-run classification, including detector quality and overall r
 The **Golden Overlap** and **Acceptable Overlap** run lists require a run to pass both the tracking quality criteria above and the calorimeter quality criterion.
 
 The calorimeter quality is taken from the external calorimeter Golden Run List
-(`run3pp_new_newcdbtag_v008_dst_calofitting_grl.list`).  A run is classified as
+([`run3pp_pro001_pcdb001_v001_dst_calofitting_grl.list`](../../Physics/Calo/goodRuns/grls/current/run3pp_pro001_pcdb001_v001_dst_calofitting_grl.list)).  A run is classified as
 **Calo Golden** if it appears in that list, and **Calo Bad** otherwise.
 
 The combined quality is assigned as follows:
@@ -65,3 +65,11 @@ The combined quality is assigned as follows:
 - A run is included in the **Golden Overlap List** when it is Tracking Golden and Calo Golden.
 - A run is included in the **Acceptable Overlap List** when it is Tracking Acceptable and Calo Golden.
 - Runs that do not pass the calorimeter criterion are excluded regardless of their tracking quality.
+
+### Overlap run counts
+
+| Run List | Total Runs |
+|:---|---:|
+| **Golden Overlap** | 258 |
+| **Acceptable Overlap** | 203 |
+| **Total Overlap** | 461 |
